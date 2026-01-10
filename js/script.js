@@ -14,7 +14,7 @@ function getToday() {
 function normalizeDate(dateStr) {
 	const date = new Date(dateStr);
 	date.setHours(0, 0, 0, 0);
-	return d;
+	return date;
 }
 
 // Filter tasks berdasarkan tipe filter
