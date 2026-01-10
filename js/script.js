@@ -80,7 +80,11 @@ function addTodo() {
 	const dateInput = document.getElementById("date");
 
 	if (!taskInput.value || !dateInput.value) {
-		alert("Please fill in both the task and the date.");
+		Swal.fire({
+			icon: "error",
+			title: "Oops...",
+			text: "Please fill in both the task and the date!",
+		});
 		return;
 	}
 
@@ -93,6 +97,14 @@ function addTodo() {
 
 	todos.push(newTodo);
 	filterTasks(currentFilter);
+
+	Swal.fire({
+		icon: "success",
+		title: "Added!",
+		text: "Your task has been successfully added.",
+		timer: 1500,
+		showConfirmButton: false,
+	});
 
 	taskInput.value = "";
 	dateInput.value = "";
@@ -187,6 +199,8 @@ function deleteTask(id) {
 				title: "Deleted!",
 				text: "Your to-do has been deleted.",
 				icon: "success",
+				timer: 1500,
+				showConfirmButton: false,
 			});
 		}
 	});
@@ -210,6 +224,8 @@ function removeAllTodo() {
 				title: "Deleted!",
 				text: "Your to-dos has been deleted.",
 				icon: "success",
+				timer: 1500,
+				showConfirmButton: false,
 			});
 		}
 	});
