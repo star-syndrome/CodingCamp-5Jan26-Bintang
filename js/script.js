@@ -148,7 +148,7 @@ function renderTodos(list) {
 			<td class="px-4 py-2 text-center">
 				<button
 					onclick="deleteTask(${todo.id})"
-					class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm"
+					class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm"
 				>
 					Delete
 				</button>
@@ -171,15 +171,48 @@ function toggleStatus(id) {
 
 // Hapus tasks
 function deleteTask(id) {
-	todos = todos.filter((todo) => todo.id !== id);
-	filterTasks(currentFilter);
+	Swal.fire({
+		title: "Are you sure?",
+		text: "You won't be able to revert this!",
+		icon: "warning",
+		showCancelButton: true,
+		confirmButtonColor: "#3085d6",
+		cancelButtonColor: "#d33",
+		confirmButtonText: "Yes, delete it!",
+	}).then((result) => {
+		if (result.isConfirmed) {
+			todos = todos.filter((todo) => todo.id !== id);
+			filterTasks(currentFilter);
+			Swal.fire({
+				title: "Deleted!",
+				text: "Your to-do has been deleted.",
+				icon: "success",
+			});
+		}
+	});
 }
 
 // Hapus semua tasks
 function removeAllTodo() {
-	if (!confirm("Are you sure you want to remove all tasks?")) return;
-	todos = [];
-	renderTodos(todos);
+	Swal.fire({
+		title: "Are you sure?",
+		text: "You won't be able to revert this!",
+		icon: "warning",
+		showCancelButton: true,
+		confirmButtonColor: "#3085d6",
+		cancelButtonColor: "#d33",
+		confirmButtonText: "Yes, delete it!",
+	}).then((result) => {
+		if (result.isConfirmed) {
+			todos = [];
+			renderTodos(todos);
+			Swal.fire({
+				title: "Deleted!",
+				text: "Your to-dos has been deleted.",
+				icon: "success",
+			});
+		}
+	});
 }
 
 // Inisialisasi dengan menampilkan semua tasks
