@@ -12,8 +12,8 @@ function getToday() {
 }
 
 function normalizeDate(dateStr) {
-	const d = new Date(dateStr);
-	d.setHours(0, 0, 0, 0);
+	const date = new Date(dateStr);
+	date.setHours(0, 0, 0, 0);
 	return d;
 }
 
